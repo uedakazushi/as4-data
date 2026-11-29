@@ -1,0 +1,18 @@
+# Payloads are Release attachments; these paths are local preparation/cache only.
+/.staging/
+/cache/
+/downloads/
+/tmp/
+*.gz
+*.tgz
+*.tar
+*.zip
+*.bin
+*.part[0-9][0-9][0-9]
+*.pdf
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AS4 Release asset catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "repository": {
+      "const": "uedakazushi/as4-data"
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "size",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?:certificates|research_inputs|work|research/experiments)/[^\\\\\\x00-\\x1f\\x7f]+$",
+          "description": "Canonical relative POSIX path; catalog.py also rejects dot/parent/empty components and .git/.hg/.svn components.",
+          "maxLength": 4096
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "asset_id",
+        "name",
+        "size",
+        "sha256",
+        "format",
+        "members"
+      ],
+      "properties": {
+        "release_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asset_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f\\x7f]+$",
+          "not": {
+            "enum": [
+              ".",
+              ".."
+            ]
+          }
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "exclusiveMaximum": 2147483648
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "format": {
+          "enum": [
+            "file",
+            "tar"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/member"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "file"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "members": {
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "description": "catalog.py additionally checks unique member paths and, for file format, equality of asset and member sizes/hashes. Different IDs may represent different versions of the same member path."
+    }
+  }
+}

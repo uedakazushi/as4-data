@@ -27,7 +27,7 @@ python3 scripts/as4_entry.py
 |---|---|
 | `catalog.json` | 登録済み Release 添付の ID、サイズ、SHA-256、元の相対パスを記した小さな台帳 |
 | `schema/catalog.schema.json` | 台帳形式 version 1 の機械可読定義 |
-| `scripts/catalog.py` | オフラインの台帳検証、既存添付の読み戻し検証と新 ID の登録 |
+| `scripts/catalog.py` | 台帳検証、draft 添付の読み戻し、改変不可の公開済み添付の新 ID 登録 |
 | `scripts/as4_entry.py` | as4 の環境構築・研究再開への入口 |
 | `AGENTS.md` | 保存、検証、正本への接続、hub 更新の指示 |
 | GitHub Releases の添付 | 大きな入力、固定証明書、必要な再開資産の実体 |
@@ -43,8 +43,17 @@ main には大量の計算データをコミットしません。添付ファイ
 研究中に必要な大容量成果が生じたときだけ実施します。環境構築時に空の Release や実験用資産を作る必要はありません。
 
 1. as4 の主張・検証コード・再現手順を整理し、必要な添付を作成します。一つの証明の依存を途中で切らず、split は全パーツを揃えます。再生成できるログだけを証明書にしません。
-2. as4-data の新しい Release に添付をアップロードします。Release はこの非公開リポジトリの公開範囲を維持します。既存添付の削除、同名上書き、`--clobber` は使いません。添付には source commit と再現手順を Release 本文で対応付けます。
-3. Release を draft でない状態にして、以下の登録コマンドで **GitHub から実際に読み戻した bytes** を元ファイルと照合します。ID は作成した Release / asset の実 ID を使います。登録コマンドは remote を変更しません。
+2. **初回 draft の作成前に immutable releases 設定を確認**し、新しい draft Release へ必要な全添付をアップロードします。Release はこの非公開リポジトリの公開範囲を維持します。既存添付の削除、同名上書き、`--clobber` は使いません。添付には source commit と再現手順を Release 本文で対応付けます。設定を確認できない状態を「有効」と扱いません。
+3. 各添付について **GitHub から実際に読み戻した bytes** を元ファイルと照合します。ID は作成した Release / asset の実 ID を使います。このコマンドは catalog と remote を変更しません。
+
+   ```bash
+   python3 scripts/catalog.py verify-upload ASSET_ID \
+     --release-id RELEASE_NUMBER --asset-id ASSET_NUMBER \
+     --source-file /absolute/path/to/prepared-file.gz \
+     --path research_inputs/original-filename.json.gz
+   ```
+
+   全添付を確認後に Release を publish し、次の登録コマンドを実行します。`register` は **Release API の `draft=false` と `immutable=true` を実確認**し、添付を再度読み戻して一致した場合だけ local catalog へ登録します。読込ができることと、改変不可であることを区別します。
 
    ```bash
    python3 scripts/catalog.py register ASSET_ID \
@@ -65,7 +74,7 @@ main には大量の計算データをコミットしません。添付ファイ
    対象 profile の `assets` 配列へ ID を明示して、`plan` → `fetch` → `check` を実行します。例えば `python3 scripts/assets.py check --profile PROFILE_NAME --data-root ../as4-data`。同じ元パスを二つの asset から要求する profile は作りません。
 6. 元パスに得られた bytes と既存 hash を確認し、対象の数学検証を実行します。その後に as4 の lock / profile、本文・方針・ノートを通常 commit / push します。最後に共同研究 hub の該当項目を更新します。
 
-**資産保存 → 読み戻し確認 → as4-data の台帳保存 → as4 の lock / profile と研究内容保存 → hub** の順序を保ちます。取得確認前に元資産を削除しません。既存資産の移管は、この順序を実データで検証してから小さな単位で進めます。
+**immutable 設定確認 → draft へ全資産保存 → 読み戻し確認 → publish / 改変不可確認 → as4-data の台帳保存 → as4 の lock / profile と研究内容保存 → hub** の順序を保ちます。取得確認前に元資産を削除しません。既存資産の移管は、この順序を実データで検証してから小さな単位で進めます。
 
 ## 認証と再現性
 
