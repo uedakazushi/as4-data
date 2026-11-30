@@ -32,7 +32,7 @@ as4 の第471版の原稿・内部公表準備を保持し、ユーザーが明�
 
 main には catalog、schema、必要な小スクリプト、運用文書だけを置く。巨大な gzip、tar、行列、証明書本体を Git の通常 blob として追加しない。必要な大きい資産は、この非公開リポジトリの Release 添付へ保存する。旧 ZIP、履歴 archive、バックアップ、全試行ログ、組版生成物や cache を現行の入口に蓄積しない。
 
-現時点の catalog は空で、既存計算資産の移管は未実施。as4 の現行資産を確認なしに消さない。ファイルの役割を名前だけで判断せず、metadata、参照、利用する検証器の順に必要部分を調べる。559 枝全ての通読を着手条件にしない。
+catalog.json は現行の改変不可 Release 添付を固定する。新たな分離では as4 の現行資産を確認なしに消さない。ファイルの役割を名前だけで判断せず、metadata、参照、利用する検証器の順に必要部分を調べる。559 枝全ての通読を着手条件にしない。
 
 小 JSON の入力定義・archive_sources・pinned_sha256 と split manifest は基本的に as4 に残す。H 曲線で直接使う小 source / pivot / selection を単に experiments 配下だからという理由で移動しない。split は manifest と全パーツを一単位として扱う。
 

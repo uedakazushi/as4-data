@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究 AS4 の計算資産を管理する非公開リポジトリです。** 研究方針、数学の本文、現在の課題、検証コードの正本は [uedakazushi/as4](https://github.com/uedakazushi/as4) の main にあります。主原稿は `as4/papers/as4.tex` です。
 
-2026-12-01 / 運用版3。D4 と四分割495 Pfaffian 入力を既存 Release `as4-fixed-20261201-pilot`（ID `463880196`）に保存した。両添付を下書き時と確定後に GitHub から読み戻し、添付・全パーツの SHA-256 を照合して固定目録へ登録した。API で非公開リポジトリの Release が `immutable=true` であることを確認した。依存をまとめた Release も確定し、固定目録は16添付、942メンバー（他研究の旧版114 blobを含む）。残る移管状況は as4 の STATE を参照。
+2026-12-01 / 運用版3。固定計算資産は5件の非公開・改変不可 Release に保存した。catalog.json は46添付・6,821メンバーを固定する。本体から分離した6,707パスと、別研究の旧引用が使う114 blob を含む。各添付は発行前と確定後に GitHub から読み戻し、実バイトの SHA-256 と全メンバーを照合した。
 
 ## 公表前軽量化の実行入口（2026-12-01）
 
@@ -10,7 +10,7 @@
 
 as4 の第471版の原稿・内部公表準備を保持し、ユーザーが明示した軽量化タスクでは as4 の [実行指示](https://github.com/uedakazushi/as4/blob/main/prompts/ASSET_MIGRATION.md) と [分離計画](https://github.com/uedakazushi/as4/blob/main/research/notes/ASSET_SEPARATION_PLAN.md) に従う。次段階は as4 の STATE.maintenance.asset_migration。as4-data に別の数学キューを作らない。
 
-現在の目的は単なる小試験ではなく、必要資産の実転送・全対象の読み戻し・元bytesの検証・固定台帳と選択取得・本体軽量化の完遂。16 KiB超を初期候補とするが、必要な小資産、全分割ファイル、実依存、重複パスも扱う。データ本体は private Release 添付、通常Gitは管理用のみ。元の約6.88 GB全体をそのまま履歴archiveにしない。保存・再取得未確認の元データを消さない。
+本体の移行結果と通常 clone の実測は as4 の検査記録に記す。16 KiB超を初期候補とするが、必要な小資産、全分割ファイル、実依存、重複パスも扱う。データ本体は private Release 添付、通常Gitは管理用のみ。元の約6.88 GB全体をそのまま履歴archiveにしない。保存・再取得未確認の元データを消さない。
 
 初回は実タスク内の upload/readback と immutable 設定を確認。権限・ネットワーク・設定が足りない場合は可能な準備を進め、阻害事項を記録する。公開範囲や権限を変更しない。as4-data 自身の履歴は変更しない。as4 の一回限りの履歴切替は同repoの実行指示と明示許可・共同研究上の合意に従う。
 
