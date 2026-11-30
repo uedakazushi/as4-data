@@ -2,9 +2,11 @@
 
 **大川新之介・植田一石の共同研究 AS4 の計算資産を管理する非公開リポジトリです。** 研究方針、数学の本文、現在の課題、検証コードの正本は [uedakazushi/as4](https://github.com/uedakazushi/as4) の main にあります。主原稿は `as4/papers/as4.tex` です。
 
-2026-12-01 / 運用版2。現在の `catalog.json` は空です。既存の計算資産はまだ as4 にあり、Release 添付への移管は実施していません。これを「資産分離済み」「clone 容量を削減済み」と扱わないでください。
+2026-12-01 / 運用版3。現在の `catalog.json` は空です。既存の計算資産はまだ as4 にあり、Release 添付への移管は実施していません。これを「資産分離済み」「clone 容量を削減済み」と扱わないでください。
 
 ## 公表前軽量化の実行入口（2026-12-01）
+
+2026-12-01、利用者から大川さんを as4-data に招待済みとの明示報告と、招待承認を待たずに資産移管を進める指示があった。招待承認・本人による取得確認は移管・検証済み資産の本体からの除去・許可済みの履歴切替の停止条件にしない。承認されるまでは本人が取得できない可能性を明記し、承認済みと推定しない。実行者自身の認証、非公開の維持、immutable Release、全bytesの再取得・SHA-256照合、固定参照・再現性と別途必要な履歴切替の許可は従来どおり必須。権限設定は変更しない。
 
 as4 の第471版の原稿・内部公表準備を保持し、ユーザーが明示した軽量化タスクでは as4 の [実行指示](https://github.com/uedakazushi/as4/blob/main/prompts/ASSET_MIGRATION.md) と [分離計画](https://github.com/uedakazushi/as4/blob/main/research/notes/ASSET_SEPARATION_PLAN.md) に従う。次段階は as4 の STATE.maintenance.asset_migration。as4-data に別の数学キューを作らない。
 
