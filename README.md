@@ -2,7 +2,7 @@
 
 **大川新之介・植田一石の共同研究 AS4 の計算資産を管理する非公開リポジトリです。** 研究方針、数学の本文、現在の課題、検証コードの正本は [uedakazushi/as4](https://github.com/uedakazushi/as4) の main にあります。主原稿は `as4/papers/as4.tex` です。
 
-2026-12-01 / 運用版3。現在の `catalog.json` は空です。既存の計算資産はまだ as4 にあり、Release 添付への移管は実施していません。これを「資産分離済み」「clone 容量を削減済み」と扱わないでください。
+2026-12-01 / 運用版3。利用者が Immutable releases の有効状態を確認した。D4と495 Pfaffianの試験用下書き `as4-fixed-20261201-pilot`（Release ID `463880196`）を作成した。添付先 `uploads.github.com` が実行環境の認証に HTTP 401 を返し、下書きの添付は0件である。`catalog.json` も0件で、元資産は as4 に置いている。
 
 ## 公表前軽量化の実行入口（2026-12-01）
 
