@@ -2,7 +2,15 @@
 
 **大川新之介・植田一石の共同研究 AS4 の計算資産を管理する非公開リポジトリです。** 研究方針、数学の本文、現在の課題、検証コードの正本は [uedakazushi/as4](https://github.com/uedakazushi/as4) の main にあります。主原稿は `as4/papers/as4.tex` です。
 
-2026-11-29 / 運用版1。現在の `catalog.json` は空です。既存の計算資産はまだ as4 にあり、Release 添付への移管は実施していません。これを「資産分離済み」「clone 容量を削減済み」と扱わないでください。
+2026-12-01 / 運用版2。現在の `catalog.json` は空です。既存の計算資産はまだ as4 にあり、Release 添付への移管は実施していません。これを「資産分離済み」「clone 容量を削減済み」と扱わないでください。
+
+## 公表前軽量化の実行入口（2026-12-01）
+
+as4 の第471版の原稿・内部公表準備を保持し、ユーザーが明示した軽量化タスクでは as4 の [実行指示](https://github.com/uedakazushi/as4/blob/main/prompts/ASSET_MIGRATION.md) と [分離計画](https://github.com/uedakazushi/as4/blob/main/research/notes/ASSET_SEPARATION_PLAN.md) に従う。次段階は as4 の STATE.maintenance.asset_migration。as4-data に別の数学キューを作らない。
+
+現在の目的は単なる小試験ではなく、必要資産の実転送・全対象の読み戻し・元bytesの検証・固定台帳と選択取得・本体軽量化の完遂。16 KiB超を初期候補とするが、必要な小資産、全分割ファイル、実依存、重複パスも扱う。データ本体は private Release 添付、通常Gitは管理用のみ。元の約6.88 GB全体をそのまま履歴archiveにしない。保存・再取得未確認の元データを消さない。
+
+初回は実タスク内の upload/readback と immutable 設定を確認。権限・ネットワーク・設定が足りない場合は可能な準備を進め、阻害事項を記録する。公開範囲や権限を変更しない。as4-data 自身の履歴は変更しない。as4 の一回限りの履歴切替は同repoの実行指示と明示許可・共同研究上の合意に従う。
 
 ## Cloud から始める
 
